@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#667eea" />
+    <meta
+      name="description"
+      content="多模态情绪识别虚拟陪伴软件 - 基于多模态情绪识别的智能虚拟陪伴与情绪管理平台"
+    />
+    <meta name="keywords" content="情绪识别,多模态,虚拟陪伴,心理健康,情绪管理" />
+    <meta name="author" content="多模态情绪识别虚拟陪伴软件" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>多模态情绪识别虚拟陪伴软件 | 情绪管理与虚拟陪伴平台</title>
+    
+    <!-- 预加载字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <style>
+      /* 加载动画样式 */
+      .initial-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        color: white;
+      }
+      
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .loading-text {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+      
+      .loading-subtitle {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+      
+      /* 隐藏加载动画 */
+      .initial-loading.hidden {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s, visibility 0.5s;
+      }
+      
+      /* 防止页面闪烁 */
+      #root {
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      
+      #root.loaded {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h2>需要启用 JavaScript</h2>
+        <p>多模态情绪识别虚拟陪伴软件需要 JavaScript 才能正常运行。</p>
+        <p>请在浏览器设置中启用 JavaScript，然后刷新页面。</p>
+      </div>
+    </noscript>
+    
+    <!-- 初始加载动画 -->
+    <div id="initial-loading" class="initial-loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">😊 多模态情绪识别虚拟陪伴软件</div>
+      <div class="loading-subtitle">正在为你准备智能情绪识别与虚拟陪伴环境...</div>
+    </div>
+    
+    <!-- React 应用根节点 -->
+    <div id="root"></div>
+    
+    <script>
+      // 页面加载完成后隐藏加载动画
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loadingElement = document.getElementById('initial-loading');
+          const rootElement = document.getElementById('root');
+          
+          if (loadingElement) {
+            loadingElement.classList.add('hidden');
+          }
+          
+          if (rootElement) {
+            rootElement.classList.add('loaded');
+          }
+          
+          // 完全移除加载动画元素
+          setTimeout(function() {
+            if (loadingElement && loadingElement.parentNode) {
+              loadingElement.parentNode.removeChild(loadingElement);
+            }
+          }, 500);
+        }, 1000); // 至少显示1秒的加载动画
+      });
+      
+      // 错误处理
+      window.addEventListener('error', function(e) {
+        console.error('页面加载错误:', e.error);
+      });
+      
+      // 兼容性检查
+      if (!window.fetch) {
+        document.body.innerHTML = `
+          <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+            <h2>浏览器不兼容</h2>
+            <p>您的浏览器版本过低，无法正常运行本系统。</p>
+            <p>请升级到最新版本的 Chrome、Firefox、Safari 或 Edge 浏览器。</p>
+          </div>
+        `;
+      }
+    </script>
+  </body>
+</html>

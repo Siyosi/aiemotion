@@ -1,0 +1,264 @@
+/* 全局重置样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+  line-height: 1.6;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* 链接样式 */
+a {
+  color: #1890ff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #40a9ff;
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  color: #262626;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 段落样式 */
+p {
+  color: #595959;
+  margin-bottom: 16px;
+}
+
+/* 表格样式优化 */
+.ant-table {
+  font-size: 14px;
+}
+
+.ant-table-thead > tr > th {
+  background: #fafafa !important;
+  color: #262626;
+  font-weight: 600;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: #f5f5f5 !important;
+}
+
+/* 表单样式优化 */
+.ant-form-item-label > label {
+  color: #262626;
+  font-weight: 500;
+}
+
+.ant-input, .ant-select-selector {
+  border-radius: 6px;
+}
+
+.ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* 卡片样式优化 */
+.ant-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ant-card-head {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-card-head-title {
+  color: #262626;
+  font-weight: 600;
+}
+
+/* 标签样式优化 */
+.ant-tag {
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 0 8px;
+}
+
+/* 分页样式优化 */
+.ant-pagination {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* 模态框样式优化 */
+.ant-modal-header {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-modal-title {
+  color: #262626;
+  font-weight: 600;
+}
+
+/* 抽屉样式优化 */
+.ant-drawer-header {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-drawer-title {
+  color: #262626;
+  font-weight: 600;
+}
+
+/* 菜单样式优化 */
+.ant-menu {
+  border-right: none;
+}
+
+.ant-menu-item {
+  margin: 4px 0;
+  border-radius: 6px;
+}
+
+.ant-menu-submenu {
+  margin: 4px 0;
+}
+
+.ant-menu-submenu > .ant-menu-submenu-title {
+  border-radius: 6px;
+}
+
+/* 面包屑样式 */
+.ant-breadcrumb {
+  margin-bottom: 16px;
+}
+
+.ant-breadcrumb a {
+  color: #8c8c8c;
+}
+
+.ant-breadcrumb-separator {
+  color: #d9d9d9;
+}
+
+/* 步骤条样式 */
+.ant-steps-item-title {
+  color: #262626;
+  font-weight: 500;
+}
+
+/* 警告框样式 */
+.ant-alert {
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+/* 进度条样式 */
+.ant-progress-text {
+  color: #262626;
+  font-weight: 500;
+}
+
+/* 工具提示样式 */
+.ant-tooltip-inner {
+  border-radius: 4px;
+}
+
+/* 通知样式 */
+.ant-notification {
+  border-radius: 8px;
+}
+
+/* 消息样式 */
+.ant-message {
+  border-radius: 6px;
+}
+
+/* 自定义滚动条 */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  h1 {
+    font-size: 24px;
+  }
+  
+  h2 {
+    font-size: 20px;
+  }
+  
+  h3 {
+    font-size: 18px;
+  }
+  
+  h4 {
+    font-size: 16px;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  body {
+    background: white;
+  }
+  
+  .ant-layout-sider,
+  .ant-layout-header,
+  .toolbar,
+  .ant-pagination {
+    display: none !important;
+  }
+  
+  .ant-layout-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .ant-card {
+    box-shadow: none !important;
+    border: 1px solid #d9d9d9 !important;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "short_name": "情绪识别陪伴",
+  "name": "多模态情绪识别虚拟陪伴软件",
+  "description": "基于多模态情绪识别的智能虚拟陪伴与情绪管理系统",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#667eea",
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "categories": ["education", "food", "lifestyle"],
+  "lang": "zh-CN"
+}
