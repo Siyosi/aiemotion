@@ -42,5 +42,8 @@
     ]
   },
   "proxy": "http://localhost:5001",
-  "homepage": "."
+  "homepage": ".",
+  "devDependencies": {
+    "typescript": "4.9.5"
+  }
 }
